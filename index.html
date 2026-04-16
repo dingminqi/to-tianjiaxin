@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html>
+    <head>
+<title>予你</title>
+<link rel="stylesheet"
+href="http://cdnjs.cloudflare.com/ajax/libs/font-awesom/6.0.0-beta3/css/all.min.css">
+<style>
+    body{
+        background: linear-gradient(135deg, rgb(180,210,240),rgb(200,225,250));font-family: 'Times New Roman', Times, serif;text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        min-height: 100vh;
+    }
+    img{
+        width: 100%;
+        height: auto;
+        max-height: 600px;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgb(0,0,0,0.25);
+        margin:20px 0;
+        display: block;
+    }
+    button{padding: 10px 20px;font-size: 16px;cursor: pointer;}
+    p{
+        text-indent: 2em;
+        text-align: justify;
+        line-height: 1.8;
+        margin-bottom: 16px;
+        color: #333;
+        font-size: 16px;
+    }
+    h1{
+        text-align:center;
+        color: #666;
+        margin-bottom:16px;
+    }
+    .music-container{
+                display:flex;
+                flex-direction:column;
+                align-items: center;
+                margin: 50px 0;
+            }
+            .elegant-music-btn{
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                background: linear-gradient(145deg,#2c3e50,#1a252f);
+                border: none;
+                cursor: pointer;
+                position: relative;
+                box-shadow:0 10px 25pxrgba(0,0,0,0.2),
+                inset 0 10px 25px
+                rgba(255,255,255,0.1);
+                transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+                display:flex;
+                align-items:center;
+                justify-content: center;
+                backdrop-filter: blur(5px);
+            }
+            .elegant-music-btn i{
+                font-size:32px;
+                color:white;
+                transition:transform 0.2s;
+            }
+            .elegant-music-btn:hover{
+                transform:scale(1.08);
+                background:linear-gradient(145deg,#6c8ad5,#2b5ac0);
+                box-shadow:0 15px 35pxrgba(231,76,60,0.3);
+            }
+            .elegant-music-btn:active{
+                transform: scale(0.96);
+            }
+            .elegant-music-btn.playing{
+                background: linear-gradient(145deg,#3c61e7,#2b9dc0);
+                box-shadow: 0 0 20px
+                rgba(100, 60, 231, 0.6);
+            }
+            .glow-ring{
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                background: transparent;
+                pointer-events: none;
+            }
+            .elegant-music-btn.playing.glow-ring{
+                animation:rotateRing 3s linear infinite;
+            }
+            @keyframes rotaeRing{
+                from{
+                    transform: rotate(0deg);
+                    box-shadow:0 0 0 0
+                    rgba(231,76,60,0.4),
+                    0 0 0 4px
+                    rgba(231,76,60,0.3),
+                    0 0 0 8px
+                    rgba(231,76,60,0.2);
+                }
+                to{
+                    transform:
+                    rotate(360deg);
+                    box-shadow:0 0 0 10px
+                    rgba(231,76,60,0),
+                    0 0 0 14px
+                    rgba(231,76,60,0),
+                    0 0 0 18px
+                    rgba(231,76,60,0);
+                }
+            }
+            .music-note{
+                position: absolute;
+                font-size:20px;
+                pointer-events: none;
+                z-index:10;
+            }
+            @keyframes floatNote{
+                0%{
+                    transform:translate(0,0) rotate(0deg);
+                    opacity: 1;
+                }
+                100%{
+                    transform:
+                    translate(var(--tx,-30px),var(--ty,-80px)) rotate(20deg);
+                    opacity: 0;
+                }
+            }
+            .music-status{
+                margin-top:20px;
+                display:flex;
+                align-items:center;
+                gap:8px;
+                font-size:14px;
+                color:#7f8c8d;
+                transition:all 0.3s;
+            }
+            .music-status.playing{
+                color:#783ce7;
+            }
+            .music-status i{
+                font-size:12px;
+            }
+            .status-text{
+                font-weight:500;
+            }
+            .pulse-dot{
+                width:8px;
+                height:8px;
+                border-radius: 50%;
+                background-color: #8c3ce7;
+                animation:pulse 1.5s ease-in-out infinite;
+            }
+    @keyframes pulse{
+        0%,100%{
+            opcity:0.3;
+            transform: scale(0.8);
+        }
+        50%{
+            opacity: 1;transform: scale(1.2);
+        }
+    }
+    @keyframes fadeInUp{
+        from{
+            opacity: 0;
+            transform:
+            translateY(0);
+        }
+    }
+    @keyframes shake{
+        0%{
+            transform: translateX(0);
+        }
+        50%{
+            transform: translateX(10px);
+        }
+        100%{
+            transform: translateX(0);
+        }
+    }
+    @keyframes shake{
+        0%{
+            transform: translateX(0);
+        }
+        50%{
+            transform: translateX(10px);
+        }
+        100%{
+            transform: translateX(0);
+        }
+    }
+    @keyframes spin{
+        from{
+            transform: rotate(0deg);
+        }
+        to{
+            transform: rotate(360deg);
+        }
+    }
+    @keyframes blink{
+        0%,100%{
+            opacity: 1;
+        }
+        50%{
+            opacity: 0.3;
+        }
+    }
+    h1{
+        animation: fadeInUp 0.8s ease;
+    }
+    p{
+        animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    button{
+        margin-top: 30px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #2c3e50;
+        color:white;
+        border:none;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+    }
+    button:hover{
+        background-color: #589feb;
+        animation: shake 0.3s ease;
+    }
+    .spinner{
+        display: inline-block;
+        font-size:30px;
+        animation:spin 2s linear infinite;
+    }
+    .blink-text{
+        text-align: center;
+        color: #be83eb;
+        font-family: 'Times New Roman', Times, serif;
+        font-weight: bold;
+        animation: blink 1.5s ease-in-out infinite;
+    }
+    .center{
+        text-align: center;
+    }
+    .quote{
+        text-indent: 0;
+        font-style: italic;
+        color: #666;
+        border-left: 4px solid#2c3e50;
+        padding-left: 20px;
+        margin:20px 0;
+    }
+    .custom-tip{
+        position: relative;
+    }
+    .custom-tip:hover::after{
+        content:"💫总是词不达意，我想说，无论发生了什么，我都会陪着你，不会离开也不曾离开🪐";
+        position:absolute;
+        bottom: 100%;
+        left:50%;
+        transform:translateX(-50%);
+        margin-bottom: 10px;
+        background-color: #333;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        white-space: nowrap;
+        z-index: 100;
+    }
+    /* 黑胶唱片播放器样式 - 置于左上角 */
+        .vinyl-player {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 999;
+            text-align: center;
+        }
+        
+        .record {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #2a2a2a, #0a0a0a);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3), inset 0 0 8px rgba(255,255,255,0.1);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+        
+        .record::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            background: repeating-radial-gradient(circle at center, transparent 0, transparent 4px, rgba(255,255,255,0.1) 4px, rgba(255,255,255,0.1) 8px);
+        }
+        
+        .record::after {
+            content: '🎵';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            line-height: 26px;
+            text-align: center;
+        }
+        
+        .record.playing {
+            animation: spin 3s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .record:hover {
+            transform: scale(1.05);
+        }
+        
+        .song-name {
+            margin-top: 6px;
+            color: #3a3a3a;
+            font-size: 9px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.7);
+            padding: 2px 6px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .play-hint {
+            margin-top: 4px;
+            color: #7f8c8d;
+            font-size: 8px;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.6);
+            padding: 2px 5px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        /* 弹幕容器 */
+        .image-area{
+            position: relative;
+        }
+        .danmaku-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+        
+        /* 弹幕文字 */
+        .danmaku {
+            position: absolute;
+            white-space: nowrap;
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.25);
+            padding: 6px 14px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+            letter-spacing: 1px;
+            animation: fly linear infinite;
+            left: 100%;
+        }
+        
+        /* 飘移动画 */
+        @keyframes fly {
+            0% {
+                left: 100%;
+                opacity: 1;
+            }
+            100% {
+                left: -100%;
+                opacity: 0;
+            }
+        }
+       /* 漂浮装饰 - 雪花下落效果 */
+        .floating-heart {
+            position: fixed;
+            font-size: 22px;
+            pointer-events: none;
+            z-index: 999;
+            top: -50px;
+            animation: fallDown linear infinite;
+        }
+        
+        @keyframes fallDown {
+            0% {
+                top: -50px;
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+        
+        /* 渐变标题 */
+        .gradient-title {
+            background: linear-gradient(135deg, #1a3a5c, #2c5a8c, #3a7ab0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            font-size: 28px;
+            font-weight: bold;
+        }
+        /* 页面包裹容器 */
+        .page-wrapper{
+            position: relative;
+            min-height: 100%;
+            padding: 25px;
+            padding-bottom: 60px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(2px);
+            border-radius: 30px;
+        }
+        /* 细线边框*/
+        .border-line {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            pointer-events: none;
+            z-index: 997;
+        }
+        /* 四角装饰 */
+        .corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            z-index: 998;
+            opacity: 0.5;
+        }
+        .corner-tl {
+            top: 20px;
+            left: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.7);
+            border-left: 2px solid rgba(255, 255, 255, 0.7);
+        }
+        .corner-tr {
+            top: 20px;
+            right: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.7);
+            border-right: 2px solid rgba(255, 255, 255, 0.7);
+        }
+</style>
+</head>
+<body>
+    <div class="page-wrapper">
+    <h1 class="gradient-title">“沉沦海底，我在水中追寻”</h1>
+    <!-- 黑胶唱片播放器 -->
+    <div class="vinyl-player">
+        <div class="record" id="recordBtn"></div>
+        <div class="song-name">🎵 you and me</div>
+        <div class="play-hint" id="hintText">💿 点击唱片播放音乐</div>
+    </div>
+    <div class="image-area" style="position: relative;width: 100%;">
+    <img src="batter.jpg" alt="你永远胜过别人" width="500" height="400">
+    <div class="danmaku-container">
+        <div class="danmaku" style="top: 40px; animation-duration: 10s;">✨ 要好好吃饭 ✨</div>
+        <div class="danmaku" style="top: 80px; animation-duration: 12s; animation-delay: 1s;">💫 向海风许愿，在山海相见 💫</div>
+        <div class="danmaku" style="top: 160px; animation-duration: 10s; animation-delay: 1s;">✨ 回头，我就在你身后 ✨</div>
+        <div class="danmaku" style="top: 200px; animation-duration: 12s; animation-delay: 2s;">🪐 你值得所有温柔 🪐</div>
+        <div class="danmaku" style="top: 240px; animation-duration: 13s; animation-delay: 3s;">🌙 不用患得患失，我一直都在 🌙</div>
+        <div class="danmaku" style="top: 280px; animation-duration: 12s; animation-delay: 1s;">⭐️ “时光静好，与君语；细水长流，与君同” ⭐️</div>
+        <div class="danmaku" style="top: 320px; animation-duration: 11s; animation-delay: 2s;">☀️ 遇见你真的很开心 ☀️</div>
+        <div class="danmaku" style="top: 360px; animation-duration: 12s; animation-delay: 4s;">🌸 我愿温柔仅你享有 🌸</div>
+        <div class="danmaku" style="top: 400px; animation-duration: 10s; animation-delay: 3s;">💖 我会一直陪着你 💖</div>
+        <div class="danmaku" style="top: 440px; animation-duration: 11s; animation-delay: 2s;">✨ 要好好休息 ✨</div>
+        <div class="danmaku" style="top: 480px; animation-duration: 10s; animation-delay: 2s;">✨ 不要独自消化委屈 ✨</div>
+        <div class="danmaku" style="top: 520px; animation-duration: 11s; animation-delay: 2s;">💫 不用为谁改变自己，懂你的人会为你调频 💫</div>
+        <div class="danmaku" style="top: 560px; animation-duration: 13s; animation-delay: 2s;">💫 “你胜过千千万万个泛泛之交” 💫</div>
+        <div class="danmaku" style="top: 120px; animation-duration: 8s; animation-delay: 2s;">💫 And you🪐 💫</div>
+    </div>
+    </div>
+    <p>心有知花意，我欲泪先流。</p>
+    <p>我一直在思索，为何良善者总是遇曲折。也许是上天忮忌你的美好品格。不知表达怎么对你的关心，除了担忧，更多的是心疼......</p>
+    <p>我知道你肯定情况很不好，也许要留院服药、治疗。我更加明白，你服用的药可能会有副作用，也许会改变你外在的形象、心情状态。而你是一个非常爱漂亮的小女孩，你肯定会因为这些改变而焦虑，甚至你不愿让别人看到你的改变，可能会不愿意社交，也会害怕身边的人可能会因为你的改变而离开。我在此向你保证，我会一直在你身边。你要好好配合治疗，好好吃饭，按时服药。</p>
+    <p>我知道，你害怕一个人的离开，也很难接受他人突然和你断崖。你放心，我不会对你做这些事情的，无论发生了什么，我都会无条件的陪着你，你也要相信自己，一定会走过这段至暗的时刻，迎接属于你的太阳。</p>
+    <p>你知道的，我也十分讨厌变心的人。待你如初，并不难。你之前说自己渐渐开始依赖我，你害怕自己开始依赖别人从而无法脱身。但是，你大可以相信我，我不会离开的。更何况在你现在这样的情况下，你也许会比之前敏感，你肯定也希望有人会一直站在你身边。我想，我会一直陪着你。也许你可能会不需要我的陪伴（因为我没有在你身旁，所以显得我的言论有些缥缈，但是我每一天都希望你能渐渐好转，早日脱离这些问题的折磨），但是无论需要与否，我从未离开。</p>
+    <p>虽然我没有经历这样的病痛，但我想，这一定很痛苦，很折磨。我不能想你自己一个人承担了多少，当这些坏情绪来临了，你有多害怕。我真的好心疼你...你知道的，我泪点挺高的，总是欲哭无泪。但是每当我想到你会经历这些，我就十分心疼，泪水也落了下来。</p>
+    <p>你以后有什么事情就告诉我，不要对我有隐瞒好吗。我知道你可能怕我担心，但是我啥也不知道才会更担心。或者，你害怕跟我说你的情况，怕在我心里掉分，我怎么会因为一个人的伤痛而在心里给人家减分呢...伤痛并不是任何一个人都可以避免的。如果可以避免，我比谁都希望你可以不承受这样的痛苦。所以你要是有什么事情要和我说，我跟你保证过，我不会离开，我也从未离开。</p>
+    <p>黑暗终将过去，而你也会迎接属于自己的曙光。</p>
+    <p>我知道，你总是无法避免的出现一些情况，肯定也很痛苦吧...我真的好心疼你，写着写着，泪水突然落下。心中千言万语都化作了泪水，也许...也是欲语泪先流吧。</p>
+    <p>上天为何要如此，忮忌你的善良与优秀。让你承受这些问题的折磨。于此，我想渴求上天，让你度过至暗的时刻，在此地迎接新的自己。</p>
+    <p>我一直是一个唯物主义者，但是面对你，我愿唯心...</p>
+    <p>最后，我再次保证，无论发生什么，我会一直在这里等你，不会离开，也不曾离开，但是你要答应我，要听医生的话，好好配合治疗，好嘛...</p>
+    <p style="text-align: right;margin-top: 40px;">
+        2026年4月11日<br>
+        🌆
+    </p>
+    <audio id="bgMusic" src="music.mp3"loop></audio>
+        <script>
+            // 黑胶唱片播放器逻辑
+        const vinylAudio = document.getElementById('bgMusic');
+        const record = document.getElementById('recordBtn');
+        const hint = document.getElementById('hintText');
+        let isVinylPlaying = false;
+        
+        if (record) {
+            record.addEventListener('click', () => {
+                if (isVinylPlaying) {
+                    vinylAudio.pause();
+                    record.classList.remove('playing');
+                    hint.textContent = '💿 点击唱片播放音乐';
+                    isVinylPlaying = false;
+                } else {
+                    vinylAudio.play().catch(err => {
+                        console.log('播放失败:', err);
+                        hint.textContent = '⚠️ 找不到音乐文件';
+                    });
+                    record.classList.add('playing');
+                    hint.textContent = '🎶 让心意在音乐中流淌～ 🎶';
+                    isVinylPlaying = true;
+                }
+            });
+        }
+        
+        vinylAudio.addEventListener('ended', () => {
+            if (record) {
+                record.classList.remove('playing');
+                hint.textContent = '💿 点击唱片播放音乐';
+                isVinylPlaying = false;
+            }
+        });
+        </script>
+    <button class="custom-tip">🎨鼠标放上来试试</button>
+    <div>
+        <span class="spinner">🌏</span>
+    </div>
+    <div class="blink-text">✨我会理解和懂得你的所有情绪，也愿意做你的倾听者✨</div>
+    <div class="border-line"></div>
+    </div>
+    <!-- 漂浮装饰 -->
+    <div class="floating-heart" style="left: 2%; animation-duration: 6s; animation-delay: 0s;">💖</div>
+    <div class="floating-heart" style="left: 8%; animation-duration: 8s; animation-delay: 1s;">💗</div>
+    <div class="floating-heart" style="left: 14%; animation-duration: 7s; animation-delay: 3s;">💕</div>
+    <div class="floating-heart" style="left: 20%; animation-duration: 9s; animation-delay: 2s;">💖</div>
+    <div class="floating-heart" style="left: 26%; animation-duration: 5s; animation-delay: 4s;">💗</div>
+    <div class="floating-heart" style="left: 32%; animation-duration: 10s; animation-delay: 1s;">💕</div>
+    <div class="floating-heart" style="left: 38%; animation-duration: 6s; animation-delay: 5s;">💓</div>
+    <div class="floating-heart" style="left: 44%; animation-duration: 8s; animation-delay: 2s;">💕</div>
+    <div class="floating-heart" style="left: 50%; animation-duration: 7s; animation-delay: 6s;">💗</div>
+    <div class="floating-heart" style="left: 56%; animation-duration: 9s; animation-delay: 0s;">💖</div>
+    <div class="floating-heart" style="left: 62%; animation-duration: 5s; animation-delay: 3s;">💓</div>
+    <div class="floating-heart" style="left: 68%; animation-duration: 11s; animation-delay: 4s;">💖</div>
+    <div class="floating-heart" style="left: 74%; animation-duration: 6s; animation-delay: 1s;">💖</div>
+    <div class="floating-heart" style="left: 80%; animation-duration: 8s; animation-delay: 5s;">💕</div>
+    <div class="floating-heart" style="left: 86%; animation-duration: 7s; animation-delay: 2s;">💕</div>
+    <div class="floating-heart" style="left: 92%; animation-duration: 9s; animation-delay: 6s;">💓</div>
+    <div class="floating-heart" style="left: 98%; animation-duration: 6s; animation-delay: 3s;">💖</div>
+    <!-- 四角装饰 -->
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+</body>
+</html>
